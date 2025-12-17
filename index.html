@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cats Saving Solana — $CSS Meme Coin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="flying-cats" aria-hidden="true">
+    <span class="fly-cat cat-a">😸</span>
+    <span class="fly-cat cat-b">😻</span>
+    <span class="fly-cat cat-c">😼</span>
+    <span class="fly-cat cat-d">🐾</span>
+    <span class="fly-cat cat-e">😺</span>
+    <span class="fly-cat cat-f">🐱</span>
+    <span class="fly-cat cat-g">😹</span>
+    <span class="fly-cat cat-h">🐾</span>
+    <span class="fly-cat cat-i">😸</span>
+    <span class="fly-cat cat-j">😻</span>
+    <span class="fly-cat cat-k">😼</span>
+    <span class="fly-cat cat-l">🐾</span>
+    <span class="fly-cat cat-m">😺</span>
+    <span class="fly-cat cat-n">🐱</span>
+    <span class="fly-cat cat-o">😹</span>
+    <span class="fly-cat cat-p">🐾</span>
+    <span class="fly-cat cat-q">😸</span>
+    <span class="fly-cat cat-r">😻</span>
+    <span class="fly-cat cat-s">😼</span>
+    <span class="fly-cat cat-t">🐾</span>
+    <span class="fly-cat cat-u">😺</span>
+    <span class="fly-cat cat-v">🐱</span>
+    <span class="fly-cat cat-w">😹</span>
+    <span class="fly-cat cat-x">🐾</span>
+  </div>
+  <header class="topbar">
+    <div class="logo">
+      <span class="cat-emoji">😼</span>
+      <div>
+        <div class="brand">$CSS</div>
+        <div class="tagline">Cats Saving Solana</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#vibe">Vibe</a>
+      <a href="#playground">CSS Lab</a>
+      <a href="#cats">Cat Gallery</a>
+      <a href="#pumpfun">Pump.fun</a>
+      <a class="pill" href="#roadmap">Roadmap</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="vibe">
+      <div class="hero-copy">
+        <p class="eyebrow">The fluffiest chaos on Solana</p>
+        <h1>Cats Saving Solana <span class="mono">$CSS</span></h1>
+        <p class="lede">
+          Purr-powered heroes for your chain. Cozy staking, snack-filled liquidity,
+          and a lab that turns images and words into pure cat-coded CSS.
+          Meme coin energy: high hype, zero gloom.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#">Mint the vibes</a>
+          <a class="btn ghost" href="#playground">Open the CSS lab</a>
+          <div class="chip">Solana · SPL · 100% cat-backed</div>
+        </div>
+        <div class="stat-row">
+          <div><span class="stat-label">Total Supply</span><span class="stat-value">9,999,999 $CSS</span></div>
+          <div><span class="stat-label">Burn Fund</span><span class="stat-value">9 cat lives</span></div>
+          <div><span class="stat-label">Community</span><span class="stat-value">100% purr</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="cat-badge">css</div>
+        <div class="hero-blob">
+          <div class="floating-cat">🐾</div>
+          <div class="floating-cat delayed">😸</div>
+          <div class="floating-cat slow">😻</div>
+        </div>
+        <p class="hero-note">Cats are saving Solana. CSS follows every pawstep.</p>
+      </div>
+    </section>
+
+    <section class="panel-grid" id="playground">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Image → CSS</p>
+            <h2>Turn your photo into CSS pixel art</h2>
+          </div>
+          <label class="slider-wrap">
+            <span>Resolution</span>
+            <input type="range" id="pixel-size" min="8" max="32" value="18">
+            <span id="pixel-size-label">18px</span>
+          </label>
+        </div>
+        <div class="uploader">
+          <input type="file" id="image-input" accept="image/*">
+          <p>Drop a cat, a meme, a PFP—anything. We’ll turn it into CSS.</p>
+        </div>
+        <div class="preview-row">
+          <div class="preview" id="css-preview">
+            <div class="preview-placeholder">Pick an image and wait for the CSS</div>
+          </div>
+          <div class="code-block">
+            <div class="code-head">
+              <span>Generated CSS</span>
+              <button id="copy-css" class="btn tiny">Copy</button>
+            </div>
+            <textarea id="css-output" readonly></textarea>
+          </div>
+        </div>
+        <p class="hint">Lower resolution = faster. Higher = more detailed whiskers.</p>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">Text → CSS</p>
+        <h2>Generate catty gradients and hover animations</h2>
+        <p class="lede small">
+          Your words become cat-themed CSS: gradients, glow, hover purrs.
+          Paste the class name straight into your UI.
+        </p>
+        <label class="field">
+          <span>Text</span>
+          <textarea id="text-input" rows="3" placeholder="purr purr, solana, moon?"></textarea>
+        </label>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Generated CSS</span>
+            <button id="copy-text-css" class="btn tiny">Copy</button>
+          </div>
+          <textarea id="text-css-output" readonly></textarea>
+        </div>
+        <div class="text-preview" id="text-preview">Cat CSS will sparkle here.</div>
+      </div>
+    </section>
+
+    <section class="cat-wall" id="cats">
+      <div class="section-head">
+        <p class="eyebrow">Cat flood</p>
+        <h2>Cats that inspire your CSS</h2>
+        <p class="lede small">Community PFPs, memes, pastel paws, and good vibes.</p>
+      </div>
+      <div class="cat-grid">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=900&q=80" alt="Sleepy orange cat">
+        <img src="https://images.unsplash.com/photo-1510337550647-e84f83e341ca?auto=format&fit=crop&w=900&q=80" alt="Curious kitten in sunlight">
+        <img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=900&q=80" alt="Playful tabby cat">
+        <img src="https://images.unsplash.com/photo-1494253109108-2e30c049369b?auto=format&fit=crop&w=900&q=80" alt="Cat with bright green eyes">
+        <img src="https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=900&q=80" alt="Kitten in blanket">
+        <img src="https://images.unsplash.com/photo-1501820488136-72669149e0d4?auto=format&fit=crop&w=900&q=80" alt="Cat with sunglasses vibe">
+      </div>
+      <div class="marquee">
+        <div class="marquee-inner">
+          <span>😼 $CSS · Cats Saving Solana · 🐾 meme coin vibes · </span>
+          <span>😸 purr liquidity · 🐾 CSS made of cats · </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel roadmap" id="roadmap">
+      <p class="eyebrow">Roadmap</p>
+      <h2>Purrfect deliverables</h2>
+      <div class="roadmap-grid">
+        <div class="step">
+          <div class="bubble">Q1</div>
+          <h3>Community Airdrop</h3>
+          <p>Reward early purrers with $CSS; cat quests for bonus points.</p>
+        </div>
+        <div class="step">
+          <div class="bubble">Q2</div>
+          <h3>Cat DEX integration</h3>
+          <p>Low-fee swaps on Solana with cat-flavored UI components.</p>
+        </div>
+        <div class="step">
+          <div class="bubble">Q3</div>
+          <h3>IRL Cat Rescue Fund</h3>
+          <p>1% of every transaction becomes real-world shelter snacks.</p>
+        </div>
+        <div class="step">
+          <div class="bubble">Q4</div>
+          <h3>CSS Dev Kit</h3>
+          <p>Text→CSS and Image→CSS APIs plus open-source cat UI kit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel pumpfun" id="pumpfun">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Pump.fun</p>
+          <h2>Catch $CSS on Pump.fun</h2>
+        </div>
+        <a class="btn primary" href="https://pump.fun" target="_blank" rel="noreferrer">Open Pump.fun</a>
+      </div>
+      <p class="lede small">
+        Straight from the meme factory: $CSS is live on Pump.fun. Grab a bag,
+        share with your cat circle, and let the purrs fuel the chart.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>$CSS</strong> — Cats Saving Solana. Meme coin; not financial advice, only cat joy.
+    </div>
+    <div class="foot-links">
+      <a href="#">Twitter</a>
+      <a href="#">Discord</a>
+      <a href="#playground">CSS Lab</a>
+    </div>
+  </footer>
+
+  <canvas id="hidden-canvas" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
+
