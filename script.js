@@ -10,11 +10,41 @@ const textCssOutput = document.getElementById("text-css-output");
 const textPreview = document.getElementById("text-preview");
 const copyTextCssBtn = document.getElementById("copy-text-css");
 const ctx = canvas.getContext("2d");
+const pfpInput = document.getElementById("pfp-input");
+const pfpCanvas = document.getElementById("pfp-canvas");
+const pfpCtx = pfpCanvas ? pfpCanvas.getContext("2d") : null;
+const pfpDownload = document.getElementById("pfp-download");
+const pfpTextInput = document.getElementById("pfp-text");
+const pfpSize = document.getElementById("pfp-size");
+const pfpSizeLabel = document.getElementById("pfp-size-label");
+const pfpX = document.getElementById("pfp-x");
+const pfpY = document.getElementById("pfp-y");
+const pfpXLabel = document.getElementById("pfp-x-label");
+const pfpYLabel = document.getElementById("pfp-y-label");
+const pfpShare = document.getElementById("pfp-share");
 
 let lastImageDataUrl = null;
+const pfpState = {
+  img: null,
+  text: "CATS SAVING SOLANA $CSS",
+  size: 26,
+  x: 50,
+  y: 80,
+};
 
 function updatePixelLabel() {
   pixelSizeLabel.textContent = `${pixelSizeSlider.value}px`;
+}
+
+function updatePfpSizeLabel() {
+  if (pfpSizeLabel && pfpSize) {
+    pfpSizeLabel.textContent = `${pfpSize.value}px`;
+  }
+}
+
+function updatePfpPosLabels() {
+  if (pfpXLabel && pfpX) pfpXLabel.textContent = `${pfpX.value}%`;
+  if (pfpYLabel && pfpY) pfpYLabel.textContent = `${pfpY.value}%`;
 }
 
 async function handleImage(file) {
@@ -187,6 +217,88 @@ function generateTextCss(text) {
   textPreview.style.boxShadow = "0 12px 30px rgba(0,0,0,0.28)";
 }
 
+function handlePfpFile(file) {
+  if (!pfpCtx || !file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      pfpState.img = img;
+      renderPfp();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderPfp() {
+  if (!pfpCtx || !pfpCanvas) return;
+  const canvasSize = 420;
+  pfpCanvas.width = canvasSize;
+  pfpCanvas.height = canvasSize;
+  pfpCtx.clearRect(0, 0, canvasSize, canvasSize);
+  pfpCtx.fillStyle = "#fffaf4";
+  pfpCtx.fillRect(0, 0, canvasSize, canvasSize);
+
+  if (pfpState.img) {
+    const { width, height } = pfpState.img;
+    const scale = Math.min((canvasSize - 40) / width, (canvasSize - 80) / height, 1);
+    const drawW = width * scale;
+    const drawH = height * scale;
+    const dx = (canvasSize - drawW) / 2;
+    const dy = (canvasSize - drawH) / 2;
+    pfpCtx.drawImage(pfpState.img, dx, dy, drawW, drawH);
+  } else {
+    pfpCtx.fillStyle = "#d8c5b0";
+    pfpCtx.font = "20px Space Grotesk, sans-serif";
+    pfpCtx.textAlign = "center";
+    pfpCtx.fillText("Upload a PFP to stamp", canvasSize / 2, canvasSize / 2);
+  }
+
+  const text = (pfpTextInput?.value || pfpState.text || "").toUpperCase();
+  const size = Number(pfpSize?.value || pfpState.size || 26);
+  pfpCtx.font = `700 ${size}px Space Grotesk, sans-serif`;
+  pfpCtx.textAlign = "center";
+  pfpCtx.textBaseline = "middle";
+  pfpCtx.lineWidth = Math.max(2, size * 0.12);
+  pfpCtx.strokeStyle = "rgba(0,0,0,0.45)";
+  pfpCtx.fillStyle = "#ff9b42";
+  const posX = (Number(pfpX?.value || pfpState.x || 50) / 100) * canvasSize;
+  const posY = (Number(pfpY?.value || pfpState.y || 80) / 100) * canvasSize;
+  pfpCtx.strokeText(text, posX, posY);
+  pfpCtx.fillText(text, posX, posY);
+}
+
+function downloadPfp() {
+  if (!pfpCanvas) return;
+  const link = document.createElement("a");
+  link.download = "css-pfp.png";
+  link.href = pfpCanvas.toDataURL("image/png");
+  link.click();
+}
+
+async function sharePfp() {
+  if (!pfpCanvas) return;
+  const text = (pfpTextInput?.value || pfpState.text || "").trim() || "CATS SAVING SOLANA $CSS";
+  const shareText = `${text} | Cats Saving Solana $CSS`;
+  if (navigator.canShare && navigator.canShare({ files: [] }) && navigator.share) {
+    pfpCanvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], "css-pfp.png", { type: "image/png" });
+      try {
+        await navigator.share({ files: [file], text: shareText });
+      } catch (e) {
+        // fallback to intent if user cancels or not supported
+        const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        window.open(url, "_blank", "noopener");
+      }
+    });
+  } else {
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+    window.open(url, "_blank", "noopener");
+  }
+}
+
 // Event bindings
 imageInput.addEventListener("change", (e) => handleImage(e.target.files[0]));
 pixelSizeSlider.addEventListener("input", () => {
@@ -198,7 +310,47 @@ copyCssBtn.addEventListener("click", () => copyToClipboard(cssOutput.value, copy
 textInput.addEventListener("input", () => generateTextCss(textInput.value));
 copyTextCssBtn.addEventListener("click", () => copyToClipboard(textCssOutput.value, copyTextCssBtn));
 
+if (pfpInput) {
+  pfpInput.addEventListener("change", (e) => handlePfpFile(e.target.files[0]));
+}
+if (pfpTextInput) {
+  pfpTextInput.addEventListener("input", () => {
+    pfpState.text = pfpTextInput.value;
+    renderPfp();
+  });
+}
+if (pfpSize) {
+  pfpSize.addEventListener("input", () => {
+    pfpState.size = Number(pfpSize.value);
+    updatePfpSizeLabel();
+    renderPfp();
+  });
+}
+if (pfpDownload) {
+  pfpDownload.addEventListener("click", downloadPfp);
+}
+if (pfpShare) {
+  pfpShare.addEventListener("click", sharePfp);
+}
+if (pfpX) {
+  pfpX.addEventListener("input", () => {
+    pfpState.x = Number(pfpX.value);
+    updatePfpPosLabels();
+    renderPfp();
+  });
+}
+if (pfpY) {
+  pfpY.addEventListener("input", () => {
+    pfpState.y = Number(pfpY.value);
+    updatePfpPosLabels();
+    renderPfp();
+  });
+}
+
 // Init defaults
 updatePixelLabel();
+updatePfpSizeLabel();
+updatePfpPosLabels();
 generateTextCss("Cats Saving Solana · $CSS");
+renderPfp();
 

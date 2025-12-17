@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="flying-cats" aria-hidden="true">
@@ -54,17 +54,20 @@
   </header>
 
   <main>
+    <div class="meme-banner">
+      <span class="sparkle">✦</span> 100% silly · 0% serious · 200% cats · meme-first energy
+    </div>
     <section class="hero" id="vibe">
       <div class="hero-copy">
         <p class="eyebrow">The fluffiest chaos on Solana</p>
         <h1>Cats Saving Solana <span class="mono">$CSS</span></h1>
         <p class="lede">
-          Purr-powered heroes for your chain. Cozy staking, snack-filled liquidity,
-          and a lab that turns images and words into pure cat-coded CSS.
-          Meme coin energy: high hype, zero gloom.
+          Financial advice? No. Emotional support? Also no. But we’ve got cats,
+          pixels, gradients, and a dashboard that meows at you in CSS. Welcome to
+          the most unserious token you’ll accidentally love.
         </p>
         <div class="cta-row">
-          <a class="btn primary" href="#">Mint the vibes</a>
+          <a class="btn primary" href="#">Mint the chaos</a>
           <a class="btn ghost" href="#playground">Open the CSS lab</a>
           <div class="chip">Solana · SPL · 100% cat-backed</div>
         </div>
@@ -73,9 +76,23 @@
           <div><span class="stat-label">Burn Fund</span><span class="stat-value">9 cat lives</span></div>
           <div><span class="stat-label">Community</span><span class="stat-value">100% purr</span></div>
         </div>
+        <div class="absurd-list">
+          <div class="absurd-pill">Rug-resistant* (unless cat claws it)</div>
+          <div class="absurd-pill">Powered by naps-per-second</div>
+          <div class="absurd-pill">Utility: maximum meowtage</div>
+        </div>
+        <div class="hand-note">
+          *This is a paw-signed disclaimer. We forgot the legal text, but the cat said it’s fine.
+        </div>
+        <div class="cat-scribble">
+          meowrning anon fren, bring treats.<br>
+          mrrp! charts? only if lined with cardboard.<br>
+          wagmi? more like mrgmi (meows are gonna make it).
+        </div>
       </div>
       <div class="hero-card">
         <div class="cat-badge">css</div>
+        <div class="sticker sticker-tilt">Certified Silly</div>
         <div class="hero-blob">
           <div class="floating-cat">🐾</div>
           <div class="floating-cat delayed">😸</div>
@@ -100,7 +117,7 @@
         </div>
         <div class="uploader">
           <input type="file" id="image-input" accept="image/*">
-          <p>Drop a cat, a meme, a PFP—anything. We’ll turn it into CSS.</p>
+          <p>Drop a cat, a meme, a PFP—anything. We’ll turn it into CSS and hope it purrs.</p>
         </div>
         <div class="preview-row">
           <div class="preview" id="css-preview">
@@ -121,7 +138,7 @@
         <p class="eyebrow">Text → CSS</p>
         <h2>Generate catty gradients and hover animations</h2>
         <p class="lede small">
-          Your words become cat-themed CSS: gradients, glow, hover purrs.
+          Your words become cat-themed CSS: gradients, glow, hover purrs, maybe a tiny yowl.
           Paste the class name straight into your UI.
         </p>
         <label class="field">
@@ -136,6 +153,44 @@
           <textarea id="text-css-output" readonly></textarea>
         </div>
         <div class="text-preview" id="text-preview">Cat CSS will sparkle here.</div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">PFP overlay</p>
+        <h2>Stamp your PFP with $CSS</h2>
+        <p class="lede small">
+          Upload any PFP, we’ll stamp “CATS SAVING SOLANA $CSS” on it.
+          Perfect for flexing in cat-speak chats.
+        </p>
+        <div class="uploader">
+          <input type="file" id="pfp-input" accept="image/*">
+          <p>Square looks best, but any image works. We’ll center the chaos.</p>
+        </div>
+        <label class="slider-wrap">
+          <span>Text size</span>
+          <input type="range" id="pfp-size" min="16" max="48" value="26">
+          <span id="pfp-size-label">26px</span>
+        </label>
+        <div class="pfp-pos">
+          <label class="slider-wrap">
+            <span>Horizontal</span>
+            <input type="range" id="pfp-x" min="0" max="100" value="50">
+            <span id="pfp-x-label">50%</span>
+          </label>
+          <label class="slider-wrap">
+            <span>Vertical</span>
+            <input type="range" id="pfp-y" min="0" max="100" value="80">
+            <span id="pfp-y-label">80%</span>
+          </label>
+        </div>
+        <div class="pfp-actions">
+          <input id="pfp-text" value="CATS SAVING SOLANA $CSS">
+          <button id="pfp-download" class="btn primary" type="button">Download</button>
+          <button id="pfp-share" class="btn ghost" type="button">Share to X</button>
+        </div>
+        <div class="pfp-preview">
+          <canvas id="pfp-canvas" width="420" height="420" aria-label="PFP preview with $CSS overlay"></canvas>
+        </div>
       </div>
     </section>
 
@@ -156,14 +211,25 @@
       <div class="marquee">
         <div class="marquee-inner">
           <span>😼 $CSS · Cats Saving Solana · 🐾 meme coin vibes · </span>
-          <span>😸 purr liquidity · 🐾 CSS made of cats · </span>
+          <span>🚀 zero roadmap just napmap · 😸 purr liquidity · 🐾 CSS made of cats · </span>
         </div>
       </div>
     </section>
 
+    <section class="panel cats-play">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Cats at play</p>
+          <h2>Paw battle, because reasons</h2>
+        </div>
+        <span class="hand-note mini">They’re negotiating tokenomics.</span>
+      </div>
+      <video class="cat-video" src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.mp4" autoplay muted loop playsinline controls></video>
+    </section>
+
     <section class="panel roadmap" id="roadmap">
       <p class="eyebrow">Roadmap</p>
-      <h2>Purrfect deliverables</h2>
+      <h2>Purrfect deliverables (subject to nap breaks)</h2>
       <div class="roadmap-grid">
         <div class="step">
           <div class="bubble">Q1</div>
@@ -198,9 +264,11 @@
       </div>
       <p class="lede small">
         Straight from the meme factory: $CSS is live on Pump.fun. Grab a bag,
-        share with your cat circle, and let the purrs fuel the chart.
+        share with your cat circle, tape it to your fridge. Let the purrs fuel the chart.
       </p>
     </section>
+
+    <img class="peek-cat" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80" alt="Curious cat peeking from the side">
   </main>
 
   <footer>
